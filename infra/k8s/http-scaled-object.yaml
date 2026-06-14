@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: festive-hypatia-08cf34a8e9-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-95bca1-coll-f6e0783045a840e0974da2941cc5f99c/ # e.g. /infallible-naveen-... festive-hypatia-08cf34a8e9/
+  scaleTargetRef:
+    name: festive-hypatia-08cf34a8e9-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: festive-hypatia-08cf34a8e9-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
